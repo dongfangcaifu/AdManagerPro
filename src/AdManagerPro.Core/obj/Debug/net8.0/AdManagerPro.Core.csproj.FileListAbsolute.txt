@@ -1,0 +1,13 @@
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\bin\Debug\net8.0\AdManagerPro.Core.deps.json
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\bin\Debug\net8.0\AdManagerPro.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\bin\Debug\net8.0\AdManagerPro.Core.pdb
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.csproj.AssemblyReference.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.AssemblyInfoInputs.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.AssemblyInfo.cs
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.csproj.CoreCompileInputs.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\refint\AdManagerPro.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManagerPro.Core.pdb
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\ref\AdManagerPro.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Core\obj\Debug\net8.0\AdManage.FD6A8BE2.Up2Date
