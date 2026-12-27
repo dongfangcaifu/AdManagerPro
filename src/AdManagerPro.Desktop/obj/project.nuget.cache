@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "BQup/+s/YNY=",
+  "dgSpecHash": "j7TnFawf8pc=",
   "success": true,
-  "projectFilePath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Desktop\\AdManagerPro.Desktop.csproj",
+  "projectFilePath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Desktop\\AdManagerPro.Desktop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\closedxml\\0.104.2\\closedxml.0.104.2.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\closedxml.parser\\1.2.0\\closedxml.parser.1.2.0.nupkg.sha512",

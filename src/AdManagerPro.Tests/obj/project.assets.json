@@ -2243,11 +2243,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\AdManagerPro.Tests.csproj",
+      "projectUniqueName": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\AdManagerPro.Tests.csproj",
       "projectName": "AdManagerPro.Tests",
-      "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\AdManagerPro.Tests.csproj",
+      "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\AdManagerPro.Tests.csproj",
       "packagesPath": "C:\\Users\\cuimengqiu\\.nuget\\packages\\",
-      "outputPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\obj\\",
+      "outputPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -2270,8 +2270,8 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
-              "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj"
+            "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
+              "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj"
             }
           }
         }

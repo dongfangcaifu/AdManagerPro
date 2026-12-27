@@ -128,7 +128,7 @@ public class OperationOrchestratorTests
             Assert.False(second.Success);
             Assert.Contains("审批", first.Message);
             Assert.Contains("已有待审批", second.Message);
-            Assert.Equal(1, approvalStore.GetByStatus(ApprovalStatus.Pending).Count);
+            Assert.Single(approvalStore.GetByStatus(ApprovalStatus.Pending));
             Assert.Equal(0, fake.CallCount);
         }
         finally { Cleanup(db); }

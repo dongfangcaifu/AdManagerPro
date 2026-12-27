@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using AdManagerPro.Core.Operations.Group;
+using AdManagerPro.Core.Operations.Restore;
 using AdManagerPro.Core.Operations.User;
 using AdManagerPro.Core.Tools.Reporting;
+using AdManagerPro.Core.Tools.StaleObjects;
 
 namespace AdManagerPro.Core.Operations;
 
@@ -52,7 +54,12 @@ public static class OperationRegistry
 
             // ---- GPO 备份 ----
             new GpoBackupOperation(),
-            new GpoRestoreOperation()
+            new GpoRestoreOperation(),
+
+            // ---- 清理 / 恢复 ----
+            new StaleCleanupOperation(),
+            new ReanimateObjectOperation(),
+            new RestoreFromSnapshotOperation()
         };
     }
 }

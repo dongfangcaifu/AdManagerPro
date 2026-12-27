@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {}
+    "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {}
   },
   "projects": {
-    "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
+    "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
+        "projectUniqueName": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
         "projectName": "AdManagerPro.Core",
-        "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
+        "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
         "packagesPath": "C:\\Users\\cuimengqiu\\.nuget\\packages\\",
-        "outputPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\obj\\",
+        "outputPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
