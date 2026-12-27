@@ -1,40 +1,63 @@
 ﻿using System;
-using AdManagerPro.Core.Utils;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.DirectoryServices.Protocols;
+using System.Globalization;
 using System.IO;
 using System.Linq;
-using AdManagerPro.Core.Operations;
-using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using AdManagerPro.Core.Backup;
 using Microsoft.Win32;
 
 namespace AdManagerPro.Desktop.ViewModels;
 
 public class BackupPreviewItem
 {
-    public string Dn { get; set; } = "";
+    public bool IsSelected { get; set; } = true;
     public string Name { get; set; } = "";
     public string ObjectClass { get; set; } = "";
-    public string ActionStatus { get; set; } = ""; 
+    public string ActionStatus { get; set; } = "";
     public string DifferenceDetail { get; set; } = "";
-    public int AttrCount { get; set; }
+    public string Dn { get; set; } = "";
+
+    public string SourceDn { get; set; } = "";
+    public string Guid { get; set; } = "";
+    public string SamAccountName { get; set; } = "";
+    public string Status { get; set; } = "";
+    public string TombstoneDn { get; set; } = "";
+    public bool IsDeletedObject { get; set; }
+    public List<string> DiffAttributes { get; set; } = new();
 }
 
 public class BackupFileRecord
 {
+    public string BackupId { get; set; } = "";
     public string FilePath { get; set; } = "";
     public string FileName { get; set; } = "";
     public string Timestamp { get; set; } = "";
+    public string BackupType { get; set; } = "Full";
+    public int ObjectCount { get; set; }
+    public string Status { get; set; } = "";
+    public BackupMetadata? Metadata { get; set; }
 }
 
 public sealed partial class MainViewModel
 {
+    private BackupMetadataStore? _backupMetadataStore;
+    private BackupService? _backupService;
+    private BackupRestoreService? _backupRestoreService;
+
+    private BackupMetadataStore BackupStore => _backupMetadataStore ??= new BackupMetadataStore(_dbPath);
+    private BackupService BackupSvc => _backupService ??= new BackupService(BackupStore);
+    private BackupRestoreService RestoreSvc => _backupRestoreService ??= new BackupRestoreService(BackupStore);
+
     public ObservableCollection<BackupFileRecord> BackupFiles { get; } = new();
     public ObservableCollection<BackupPreviewItem> BackupPreviewList { get; } = new();
+    public ObservableCollection<BackupRestoreRecord> BackupRestoreHistory { get; } = new();
+
+    public List<string> BackupModes { get; } = new() { "全量", "增量" };
+    public List<string> ConflictPolicies { get; } = new() { "覆盖", "跳过", "重命名" };
 
     public ICommand RefreshBackupsCommand { get; private set; } = null!;
     public ICommand ParseBackupCommand { get; private set; } = null!;
@@ -59,33 +82,91 @@ public sealed partial class MainViewModel
     public string BackupSummary
     {
         get => _backupSummary;
-        set
-        {
-            _backupSummary = value;
-            OnPropertyChanged();
-        }
+        set { _backupSummary = value; OnPropertyChanged(); }
     }
 
     private string _backupTargetOu = "OU=Sales,DC=iauto,DC=com";
     public string BackupTargetOu
     {
         get => _backupTargetOu;
-        set
-        {
-            _backupTargetOu = value;
-            OnPropertyChanged();
-        }
+        set { _backupTargetOu = value; OnPropertyChanged(); }
     }
 
-    private bool _overwriteExisting = true;
-    public bool OverwriteExisting
+    private string _restoreTargetOu = "OU=Restored,DC=iauto,DC=com";
+    public string RestoreTargetOu
     {
-        get => _overwriteExisting;
-        set
-        {
-            _overwriteExisting = value;
-            OnPropertyChanged();
-        }
+        get => _restoreTargetOu;
+        set { _restoreTargetOu = value; OnPropertyChanged(); }
+    }
+
+    private string _selectedBackupMode = "全量";
+    public string SelectedBackupMode
+    {
+        get => _selectedBackupMode;
+        set { _selectedBackupMode = value; OnPropertyChanged(); }
+    }
+
+    private string _selectedConflictPolicy = "覆盖";
+    public string SelectedConflictPolicy
+    {
+        get => _selectedConflictPolicy;
+        set { _selectedConflictPolicy = value; OnPropertyChanged(); }
+    }
+
+    private bool _restoreOnlyDifferences = true;
+    public bool RestoreOnlyDifferences
+    {
+        get => _restoreOnlyDifferences;
+        set { _restoreOnlyDifferences = value; OnPropertyChanged(); }
+    }
+
+    private bool _restoreObjectLocation = false;
+    public bool RestoreObjectLocation
+    {
+        get => _restoreObjectLocation;
+        set { _restoreObjectLocation = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardLastTime = "无";
+    public string BackupDashboardLastTime
+    {
+        get => _backupDashboardLastTime;
+        set { _backupDashboardLastTime = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardLastObjectCount = "0";
+    public string BackupDashboardLastObjectCount
+    {
+        get => _backupDashboardLastObjectCount;
+        set { _backupDashboardLastObjectCount = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardLastStatus = "无";
+    public string BackupDashboardLastStatus
+    {
+        get => _backupDashboardLastStatus;
+        set { _backupDashboardLastStatus = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardFailedCount = "0";
+    public string BackupDashboardFailedCount
+    {
+        get => _backupDashboardFailedCount;
+        set { _backupDashboardFailedCount = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardRestoreCount = "0";
+    public string BackupDashboardRestoreCount
+    {
+        get => _backupDashboardRestoreCount;
+        set { _backupDashboardRestoreCount = value; OnPropertyChanged(); }
+    }
+
+    private string _backupDashboardLastRestoreTime = "无";
+    public string BackupDashboardLastRestoreTime
+    {
+        get => _backupDashboardLastRestoreTime;
+        set { _backupDashboardLastRestoreTime = value; OnPropertyChanged(); }
     }
 
     private void InitBackupCommands()
@@ -93,13 +174,15 @@ public sealed partial class MainViewModel
         RefreshBackupsCommand = new RelayCommand(_ => RefreshBackups());
         ParseBackupCommand = new RelayCommand(async _ => await ValidateBackupAsync());
         RestoreFromBackupCommand = new RelayCommand(async _ => await RestoreFromBackupAsync());
-        BackupOuCommand = new RelayCommand(async _ => await BackupOuAsync(BackupTargetOu));
+        BackupOuCommand = new RelayCommand(async _ => await BackupOuAsync());
         OpenBackupFolderCommand = new RelayCommand(_ => OpenBackupFolder());
+
+        RefreshBackups();
     }
 
     private void OpenBackupFolder()
     {
-        var dir = Path.Combine(AppContext.BaseDirectory, "Backups");
+        var dir = BackupService.BackupDirectory;
         if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
         System.Diagnostics.Process.Start("explorer.exe", dir);
     }
@@ -107,52 +190,153 @@ public sealed partial class MainViewModel
     private void RefreshBackups()
     {
         BackupFiles.Clear();
-        var backupDir = Path.Combine(AppContext.BaseDirectory, "Backups");
-        if (!Directory.Exists(backupDir))
+        try
         {
-            Directory.CreateDirectory(backupDir);
+            var metadataList = BackupStore.GetAll();
+            var byPath = new Dictionary<string, BackupMetadata>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var m in metadataList)
+            {
+                if (!string.IsNullOrEmpty(m.FilePath)) byPath[m.FilePath] = m;
+
+                BackupFiles.Add(new BackupFileRecord
+                {
+                    BackupId = m.Id,
+                    FilePath = m.FilePath,
+                    FileName = m.FileName,
+                    Timestamp = ParseLocalTime(m.CreatedAtUtc),
+                    BackupType = m.BackupType,
+                    ObjectCount = m.ObjectCount,
+                    Status = m.Status,
+                    Metadata = m
+                });
+            }
+
+            if (Directory.Exists(BackupService.BackupDirectory))
+            {
+                foreach (var file in Directory.GetFiles(BackupService.BackupDirectory, "*.json"))
+                {
+                    if (byPath.ContainsKey(file)) continue;
+                    var info = new FileInfo(file);
+                    BackupFiles.Add(new BackupFileRecord
+                    {
+                        BackupId = "",
+                        FilePath = file,
+                        FileName = info.Name,
+                        Timestamp = info.CreationTime.ToString("yyyy-MM-dd HH:mm:ss"),
+                        BackupType = info.Name.StartsWith("Backup_Inc_", StringComparison.OrdinalIgnoreCase) ? "Incremental" : "Full",
+                        ObjectCount = 0,
+                        Status = "未登记",
+                        Metadata = null
+                    });
+                }
+            }
+
+            var ordered = BackupFiles.OrderByDescending(b => b.Timestamp).ToList();
+            BackupFiles.Clear();
+            foreach (var b in ordered) BackupFiles.Add(b);
+
+            RefreshBackupDashboard();
+            StatusText = $"已加载 {BackupFiles.Count} 个备份文件";
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"加载备份失败: {ex.Message}";
+        }
+    }
+
+    private void RefreshBackupDashboard()
+    {
+        try
+        {
+            var stats = BackupStore.GetDashboardStats();
+            BackupDashboardLastTime = stats.LastBackupUtc.HasValue
+                ? stats.LastBackupUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                : "无";
+            BackupDashboardLastObjectCount = stats.LastObjectCount.ToString();
+            BackupDashboardLastStatus = string.IsNullOrWhiteSpace(stats.LastStatus) ? "无" : stats.LastStatus;
+            BackupDashboardFailedCount = stats.FailedCount.ToString();
+            BackupDashboardRestoreCount = stats.RestoreCount.ToString();
+            BackupDashboardLastRestoreTime = stats.LastRestoreUtc.HasValue
+                ? stats.LastRestoreUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                : "无";
+
+            var history = BackupStore.GetRestoreHistory(20);
+            BackupRestoreHistory.Clear();
+            foreach (var h in history) BackupRestoreHistory.Add(h);
+        }
+        catch (Exception ex)
+        {
+            Serilog.Log.Warning(ex, "刷新备份恢复历史失败");
+        }
+    }
+
+    private static string ParseLocalTime(string? utc)
+    {
+        if (string.IsNullOrWhiteSpace(utc)) return "";
+        if (DateTime.TryParse(utc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var dt))
+            return dt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+        return utc;
+    }
+
+    private async Task BackupOuAsync()
+    {
+        if (_currentSession == null)
+        {
+            MessageBox.Show("请先连接域控。");
             return;
         }
 
-        var files = Directory.GetFiles(backupDir, "*.json").OrderByDescending(f => f);
-        foreach (var file in files)
+        if (string.IsNullOrWhiteSpace(BackupTargetOu))
         {
-            var info = new FileInfo(file);
-            BackupFiles.Add(new BackupFileRecord
-            {
-                FilePath = file,
-                FileName = info.Name,
-                Timestamp = info.CreationTime.ToString("yyyy-MM-dd HH:mm:ss")
-            });
+            MessageBox.Show("请填写目标 OU。");
+            return;
         }
-        StatusText = $"已找到 {BackupFiles.Count} 个备份文件";
-    }
 
-    // =========================================================================
-    // 辅助方法：忽略大小写从 JSON 字典中提取字符串值
-    // =========================================================================
-    private string GetJsonString(Dictionary<string, JsonElement> item, string key)
-    {
-        var kvp = item.FirstOrDefault(x => x.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
-        if (kvp.Key != null)
+        if (Simulate)
         {
-            if (kvp.Value.ValueKind == JsonValueKind.Array)
-            {
-                return string.Join(" | ", kvp.Value.EnumerateArray().Select(e => e.GetString()).Where(s => s != null));
-            }
-            return kvp.Value.ToString();
+            AddUiLog("备份", BackupTargetOu, "演练模式拦截");
+            _auditStore.Append("CreateBackup", BackupTargetOu, "演练模式拦截", _currentSession?.CurrentDc ?? "", true);
+            MessageBox.Show("当前处于演练模式，备份操作已拦截。", "演练拦截");
+            return;
         }
-        return "";
+
+        try
+        {
+            var type = SelectedBackupMode != null && SelectedBackupMode.Contains("增量")
+                ? BackupType.Incremental
+                : BackupType.Full;
+
+            var options = new BackupOptions
+            {
+                Type = type,
+                TargetOu = BackupTargetOu.Trim(),
+                Operator = Environment.UserName
+            };
+
+            var metadata = await BackupSvc.CreateBackupAsync(
+                _currentSession,
+                options,
+                msg => SetStatusFromBackground(msg),
+                default);
+
+            AddUiLog("创建备份", metadata.FileName, $"成功，对象数 {metadata.ObjectCount}，类型 {metadata.BackupType}");
+            _auditStore.Append("CreateBackup", metadata.FileName,
+                $"成功，对象数 {metadata.ObjectCount}，类型 {metadata.BackupType}",
+                _currentSession?.CurrentDc ?? "", false);
+
+            RefreshBackups();
+            MessageBox.Show($"备份完成：{metadata.FileName}\n对象数：{metadata.ObjectCount}", "备份成功", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            AddUiLog("创建备份", BackupTargetOu, $"失败: {ex.Message}");
+            _auditStore.Append("CreateBackup", BackupTargetOu, $"失败: {ex.Message}",
+                _currentSession?.CurrentDc ?? "", false);
+            MessageBox.Show($"备份失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
-    private bool HasJsonKey(Dictionary<string, JsonElement> item, string key)
-    {
-        return item.Any(x => x.Key.Equals(key, StringComparison.OrdinalIgnoreCase));
-    }
-
-    // =========================================================================
-    // 阶段1：验证备份（终极排雷版：智能多级搜索，无视逗号转义，无视位置移动）
-    // =========================================================================
     private async Task ValidateBackupAsync()
     {
         if (_currentSession == null) { MessageBox.Show("请先连接域控"); return; }
@@ -163,299 +347,159 @@ public sealed partial class MainViewModel
 
         try
         {
-            var json = await File.ReadAllTextAsync(SelectedBackupFile.FilePath);
-            var data = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(json);
-            if (data == null) return;
+            var snapshot = await LoadSnapshotForSelectedFileAsync();
+            var compare = new BackupCompareService();
+            var report = await compare.CompareAsync(
+                _currentSession,
+                snapshot,
+                msg => SetStatusFromBackground(msg),
+                default);
 
-            int newCount = 0;
-            int diffCount = 0;
-            int sameCount = 0;
-            int current = 0;
-            int total = data.Count;
-            var tempResults = new List<BackupPreviewItem>();
-
-            var ignoreAttrs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { 
-                "objectguid", "objectsid", "whencreated", "whenchanged", "usncreated", "usnchanged", 
-                "distinguishedname", "dscorepropagationdata", "instancetype", "replpropertymetadata", "memberof",
-                "lastlogontimestamp", "lastlogon", "lastlogoff", "pwdlastset", "logoncount", "badpwdcount", "badpasswordtime", "msds-supportedencryptiontypes", "objectclass"
-            };
-
-            await ExecuteWithRetryAsync(async conn =>
+            foreach (var item in report.Items)
             {
-                tempResults.Clear();
-                newCount = 0; diffCount = 0; sameCount = 0; current = 0;
-
-                foreach (var item in data)
+                BackupPreviewList.Add(new BackupPreviewItem
                 {
-                    current++;
-                    if (current % 20 == 0 || current == total)
-                    {
-                        Application.Current.Dispatcher.Invoke(() => StatusText = $"正在比对：{current}/{total} 个对象...");
-                    }
+                    IsSelected = item.Status == "待新增" || item.Status == "墓碑复活" || item.Status == "有差异",
+                    Name = item.Name,
+                    ObjectClass = item.ObjectClass,
+                    ActionStatus = item.Status,
+                    DifferenceDetail = item.DifferenceDetail,
+                    Dn = item.Dn,
+                    SourceDn = item.SourceDn,
+                    Guid = item.Guid,
+                    SamAccountName = item.SamAccountName,
+                    Status = item.Status,
+                    TombstoneDn = item.TombstoneDn,
+                    IsDeletedObject = item.IsDeletedObject,
+                    DiffAttributes = item.DiffAttributes ?? new List<string>()
+                });
+            }
 
-                    if (!HasJsonKey(item, "__dn")) continue;
-                    var dn = GetJsonString(item, "__dn");
-                    if (string.IsNullOrEmpty(dn)) continue;
-
-                    var name = dn.Split(',')[0].Replace("CN=", "").Replace("OU=", "");
-                    
-                    // 智能类型推断
-                    string objClass = "未知";
-                    string ocStr = GetJsonString(item, "objectClass");
-                    
-                    if (ocStr.Contains("organizationalUnit", StringComparison.OrdinalIgnoreCase)) objClass = "OU";
-                    else if (ocStr.Contains("computer", StringComparison.OrdinalIgnoreCase)) objClass = "计算机";
-                    else if (ocStr.Contains("group", StringComparison.OrdinalIgnoreCase)) objClass = "组";
-                    else if (ocStr.Contains("user", StringComparison.OrdinalIgnoreCase)) objClass = "用户";
-                    
-                    if (objClass == "未知")
-                    {
-                        if (HasJsonKey(item, "groupType")) objClass = "组";
-                        else if (HasJsonKey(item, "userAccountControl")) objClass = HasJsonKey(item, "operatingSystem") ? "计算机" : "用户";
-                        else if (dn.StartsWith("OU=", StringComparison.OrdinalIgnoreCase)) objClass = "OU";
-                    }
-
-                    // ================= 核心修复：多级安全搜索机制 =================
-                    SearchResponse? resp = null;
-                    string guidStr = GetJsonString(item, "objectGUID");
-                    string samStr = GetJsonString(item, "sAMAccountName");
-                    string cnStr = GetJsonString(item, "cn");
-
-                    // 1. 优先用 objectGUID 查全域
-                    if (!string.IsNullOrEmpty(guidStr))
-                    {
-                        try { resp = (SearchResponse)conn.SendRequest(new SearchRequest(_currentSession.Profile.EffectiveBaseDn, $"(objectGUID={LdapFilter.Escape(guidStr)})", SearchScope.Subtree, "*")); } catch { }
-                    }
-                    
-                    // 2. 其次用 sAMAccountName 查全域
-                    if ((resp == null || resp.Entries.Count == 0) && !string.IsNullOrEmpty(samStr))
-                    {
-                        try { resp = (SearchResponse)conn.SendRequest(new SearchRequest(_currentSession.Profile.EffectiveBaseDn, $"(sAMAccountName={LdapFilter.Escape(samStr)})", SearchScope.Subtree, "*")); } catch { }
-                    }
-
-                    // 3. 然后尝试用原 DN 精确查 Base（避开过滤器中的逗号转义问题）
-                    if (resp == null || resp.Entries.Count == 0)
-                    {
-                        try { resp = (SearchResponse)conn.SendRequest(new SearchRequest(dn, "(objectClass=*)", SearchScope.Base, "*")); } catch { }
-                    }
-                    
-                    // 4. 最后用 cn 查全域（兜底）
-                    if ((resp == null || resp.Entries.Count == 0) && !string.IsNullOrEmpty(cnStr))
-                    {
-                        try { resp = (SearchResponse)conn.SendRequest(new SearchRequest(_currentSession.Profile.EffectiveBaseDn, $"(cn={LdapFilter.Escape(cnStr)})", SearchScope.Subtree, "*")); } catch { }
-                    }
-
-                    bool exists = resp != null && resp.Entries.Count > 0;
-                    // ===============================================================
-
-                    var diffDetail = "";
-                    string actionStatus = "";
-
-                    if (!exists)
-                    {
-                        actionStatus = "新增";
-                        newCount++;
-                    }
-                    else
-                    {
-                        var adEntry = resp!.Entries[0];
-                        var adDn = adEntry.DistinguishedName;
-                        bool dnMoved = !adDn.Equals(dn, StringComparison.OrdinalIgnoreCase);
-                        
-                        var diffs = new List<string>();
-                        if (dnMoved) diffs.Add("位置移动");
-
-                        foreach (var kvp in item)
-                        {
-                            if (kvp.Key.StartsWith("__") || ignoreAttrs.Contains(kvp.Key)) continue;
-                            
-                            string backupVal = kvp.Value.ValueKind == JsonValueKind.Array 
-                                ? string.Join(" | ", kvp.Value.EnumerateArray().Select(e => e.GetString()).Where(s => s != null)) 
-                                : kvp.Value.ToString();
-
-                            string adVal = "";
-                            var adAttr = adEntry.Attributes[kvp.Key];
-                            if (adAttr != null)
-                            {
-                                try { adVal = string.Join(" | ", adAttr.GetValues(typeof(string)).Cast<string>()); }
-                                catch { adVal = BitConverter.ToString((byte[])adAttr.GetValues(typeof(byte[]))[0]!); }
-                            }
-
-                            if (backupVal != adVal) diffs.Add(kvp.Key);
-                        }
-
-                        if (diffs.Count > 0)
-                        {
-                            actionStatus = "有差异 (覆盖)";
-                            diffDetail = string.Join(", ", diffs.Take(5)) + (diffs.Count > 5 ? "..." : "");
-                            diffCount++;
-                        }
-                        else
-                        {
-                            actionStatus = "无差异 (跳过)";
-                            sameCount++;
-                        }
-                    }
-
-                    if (actionStatus != "无差异 (跳过)")
-                    {
-                        tempResults.Add(new BackupPreviewItem
-                        {
-                            Dn = dn,
-                            Name = name,
-                            ObjectClass = objClass,
-                            ActionStatus = actionStatus,
-                            DifferenceDetail = diffDetail,
-                            AttrCount = item.Count - 1
-                        });
-                    }
-                }
-                return true;
-            });
-
-            foreach (var item in tempResults) BackupPreviewList.Add(item);
-            BackupSummary = $"成功解析备份文件，共 {total} 个对象。待新增 {newCount} 个，有差异 {diffCount} 个，忽略无差异 {sameCount} 个。";
-            StatusText = "备份文件验证比对完成。";
+            BackupSummary = report.Summary;
+            AddUiLog("验证备份", SelectedBackupFile.FileName, report.Summary);
+            _auditStore.Append("VerifyBackup", SelectedBackupFile.FileName, report.Summary,
+                _currentSession?.CurrentDc ?? "", false);
         }
         catch (Exception ex)
         {
+            BackupSummary = $"验证失败: {ex.Message}";
+            AddUiLog("验证备份", SelectedBackupFile.FileName, $"失败: {ex.Message}");
+            _auditStore.Append("VerifyBackup", SelectedBackupFile.FileName, $"失败: {ex.Message}",
+                _currentSession?.CurrentDc ?? "", false);
             MessageBox.Show($"验证失败: {ex.Message}");
-            StatusText = "验证失败。";
         }
     }
 
-    // =========================================================================
-    // 阶段1：执行恢复
-    // =========================================================================
     private async Task RestoreFromBackupAsync()
     {
-        if (_currentSession == null || SelectedBackupFile == null || BackupPreviewList.Count == 0) return;
-
-        if (Simulate)
+        if (_currentSession == null || SelectedBackupFile == null)
         {
-            AddLog("备份恢复", SelectedBackupFile.FileName, "演练模式拦截");
-            MessageBox.Show("当前处于演练模式，恢复操作已拦截。", "演练拦截");
+            MessageBox.Show("请先连接域控并选择备份文件。");
             return;
         }
 
+        var selected = BackupPreviewList.Where(x => x.IsSelected).ToList();
+        if (selected.Count == 0)
+        {
+            MessageBox.Show("请勾选要恢复的对象。");
+            return;
+        }
+
+        var policy = BackupConflictPolicy.Overwrite;
+        if (SelectedConflictPolicy != null)
+        {
+            if (SelectedConflictPolicy.Contains("跳过")) policy = BackupConflictPolicy.Skip;
+            else if (SelectedConflictPolicy.Contains("重命名")) policy = BackupConflictPolicy.Rename;
+        }
+
         var confirm = MessageBox.Show(
-            "即将根据验证结果将数据写回 AD，是否继续？\n\n已存在对象将执行: " + (OverwriteExisting ? "覆盖属性" : "跳过"),
+            $"即将恢复 {selected.Count} 个对象。\n冲突策略：{SelectedConflictPolicy}\n仅恢复差异属性：{(RestoreOnlyDifferences ? "是" : "否")}\n还原对象位置：{(RestoreObjectLocation ? "是" : "否")}\n演练模式：{(Simulate ? "是" : "否")}\n\n是否继续？",
             "确认恢复", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirm != MessageBoxResult.Yes) return;
 
         StatusText = "正在执行恢复...";
-        int success = 0, fail = 0;
 
         try
         {
-            var json = await File.ReadAllTextAsync(SelectedBackupFile.FilePath);
-            var data = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(json);
-            if (data == null) return;
-
-            _orchestrator.Simulate = Simulate;
-            var previewMap = BackupPreviewList.ToDictionary(x => x.Dn, x => x, StringComparer.OrdinalIgnoreCase);
-
-            foreach (var item in data)
+            var snapshot = await LoadSnapshotForSelectedFileAsync();
+            var options = new RestoreOptions
             {
-                if (!HasJsonKey(item, "__dn")) continue;
-                var dn = GetJsonString(item, "__dn");
-                if (string.IsNullOrEmpty(dn)) continue;
+                ConflictPolicy = policy,
+                RestoreOnlyDifferences = RestoreOnlyDifferences,
+                RestoreObjectLocation = RestoreObjectLocation,
+                Simulate = Simulate,
+                UseLdaps = _currentSession.Profile.UseLdaps,
+                RestoreTargetOu = RestoreTargetOu ?? ""
+            };
 
-                if (!previewMap.TryGetValue(dn, out var preview)) continue;
-                if (preview.ActionStatus == "无差异 (跳过)") continue;
-                if (preview.ActionStatus.StartsWith("有差异") && !OverwriteExisting) continue;
+            var targets = selected.Select(t => new BackupCompareItem
+            {
+                SourceDn = t.SourceDn,
+                Dn = t.Dn,
+                Name = t.Name,
+                ObjectClass = t.ObjectClass,
+                Status = t.Status,
+                DifferenceDetail = t.DifferenceDetail,
+                DiffAttributes = t.DiffAttributes ?? new List<string>(),
+                IsDeletedObject = t.IsDeletedObject,
+                TombstoneDn = t.TombstoneDn,
+                Guid = t.Guid,
+                SamAccountName = t.SamAccountName
+            }).ToList();
 
-                string action = preview.ActionStatus.StartsWith("新增") ? "Add" : "Modify";
-                var backupJson = JsonSerializer.Serialize(item);
+            var report = await RestoreSvc.RestoreAsync(
+                _currentSession,
+                snapshot,
+                targets,
+                options,
+                SelectedBackupFile.BackupId ?? "",
+                msg => SetStatusFromBackground(msg),
+                default);
 
-                var res = await _orchestrator.ExecuteAsync(
-                    _currentSession.Profile,
-                    new OperationRequest(
-                        _currentSession.Profile.Id,
-                        "RestoreBackupObject",
-                        dn,
-                        new()
-                        {
-                            ["BackupJson"] = backupJson,
-                            ["Action"] = action
-                        }),
-                    default);
+            BackupSummary = report.Summary;
+            AddUiLog("恢复备份", SelectedBackupFile.FileName, report.Summary);
+            _auditStore.Append("RestoreBackup", SelectedBackupFile.FileName, report.Summary,
+                _currentSession?.CurrentDc ?? "", Simulate);
 
-                if (res.Success && !res.Simulated) success++;
-                else if (!res.Simulated)
-                {
-                    fail++;
-                    AddUiLog("备份恢复", dn, $"失败: {res.Message}");
-                }
-            }
-
-            MessageBox.Show($"恢复完成！成功处理 {success} 个对象，失败 {fail} 个。");
-            StatusText = "恢复完成。";
-            BackupPreviewList.Clear();
+            RefreshBackups();
+            MessageBox.Show(report.Summary, "恢复完成");
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"恢复过程异常: {ex.Message}");
+            BackupSummary = $"恢复失败: {ex.Message}";
+            AddUiLog("恢复备份", SelectedBackupFile.FileName, $"失败: {ex.Message}");
+            _auditStore.Append("RestoreBackup", SelectedBackupFile.FileName, $"失败: {ex.Message}",
+                _currentSession?.CurrentDc ?? "", Simulate);
+            MessageBox.Show($"恢复失败: {ex.Message}", "错误", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
-    // =========================================================================
-    // 新建备份
-    // =========================================================================
-    public async Task BackupOuAsync(string targetOu)
+    private async Task<List<Dictionary<string, string>>> LoadSnapshotForSelectedFileAsync()
     {
-        if (_currentSession == null) return;
+        if (SelectedBackupFile == null)
+            throw new InvalidOperationException("未选择备份文件");
+
+        if (SelectedBackupFile.Metadata != null)
+            return await BackupSvc.LoadEffectiveSnapshotAsync(SelectedBackupFile.Metadata);
+
+        if (string.IsNullOrWhiteSpace(SelectedBackupFile.FilePath) || !File.Exists(SelectedBackupFile.FilePath))
+            throw new FileNotFoundException("备份文件不存在", SelectedBackupFile.FilePath);
+
+        return await BackupSvc.LoadSnapshotFileAsync(SelectedBackupFile.FilePath);
+    }
+
+    private void SetStatusFromBackground(string message)
+    {
         try
         {
-            var all = new List<Dictionary<string, string>>();
-            StatusText = "正在扫描并备份指定 OU...";
-
-            await _currentSession.ExecuteAsync(conn =>
-            {
-                var req = new SearchRequest(targetOu, "(|(objectClass=user)(objectClass=computer)(objectClass=group)(objectClass=organizationalUnit))", SearchScope.Subtree, "*");
-                req.Controls.Add(new PageResultRequestControl(1000));
-                var resp = (SearchResponse)conn.SendRequest(req);
-                foreach (SearchResultEntry entry in resp.Entries)
-                {
-                    var obj = new Dictionary<string, string>();
-                    foreach (string attr in entry.Attributes.AttributeNames)
-                    {
-                        try
-                        {
-                            if (attr.Equals("objectGUID", StringComparison.OrdinalIgnoreCase) || attr.Equals("objectSid", StringComparison.OrdinalIgnoreCase))
-                            {
-                                var bytes = entry.Attributes[attr].GetValues(typeof(byte[]));
-                                if (bytes.Length > 0 && bytes[0] is byte[] b)
-                                {
-                                    obj[attr] = BitConverter.ToString(b).Replace("-", "");
-                                }
-                            }
-                            else
-                            {
-                                var vals = entry.Attributes[attr].GetValues(typeof(string)).Cast<string>();
-                                if (vals.Any()) obj[attr] = string.Join(" | ", vals);
-                            }
-                        }
-                        catch { }
-                    }
-                    obj["__dn"] = entry.DistinguishedName;
-                    all.Add(obj);
-                }
-                return true;
-            }, default);
-
-            var dir = Path.Combine(AppContext.BaseDirectory, "Backups");
-            Directory.CreateDirectory(dir);
-            var file = Path.Combine(dir, $"Backup_{DateTime.Now:yyyyMMdd_HHmmss}.json");
-            await File.WriteAllTextAsync(file, JsonSerializer.Serialize(all, new JsonSerializerOptions { WriteIndented = true }));
-
-            MessageBox.Show($"备份成功！\n\n文件已保存至:\n{file}", "成功", MessageBoxButton.OK, MessageBoxImage.Information);
-            StatusText = "备份成功。";
-            RefreshBackups();
+            if (Application.Current?.Dispatcher != null)
+                Application.Current.Dispatcher.Invoke(() => StatusText = message);
+            else
+                StatusText = message;
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"备份失败: {ex.Message}");
+            Serilog.Log.Warning(ex, "更新后台任务状态文本失败");
         }
     }
 }

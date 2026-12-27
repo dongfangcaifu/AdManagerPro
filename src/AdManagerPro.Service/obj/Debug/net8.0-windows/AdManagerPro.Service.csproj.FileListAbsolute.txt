@@ -1,0 +1,199 @@
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.csproj.AssemblyReference.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.GeneratedMSBuildEditorConfig.editorconfig
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.AssemblyInfoInputs.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.AssemblyInfo.cs
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.csproj.CoreCompileInputs.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.exe
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.deps.json
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.runtimeconfig.json
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.runtimeconfig.dev.json
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.pdb
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ClosedXML.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ClosedXML.Parser.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\CsvHelper.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DnsClient.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DocumentFormat.OpenXml.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DocumentFormat.OpenXml.Framework.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ExcelNumberFormat.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\MailKit.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Data.Sqlite.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Binder.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.CommandLine.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Json.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.UserSecrets.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Diagnostics.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Diagnostics.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.WindowsServices.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Configuration.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Console.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Debug.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.EventLog.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.EventSource.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.Extensions.DependencyInjection.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.Extensions.Hosting.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\RBush.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Serilog.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Serilog.Sinks.File.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SixLabors.Fonts.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.batteries_v2.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Diagnostics.EventLog.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.DirectoryServices.Protocols.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.IO.Packaging.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Security.Cryptography.ProtectedData.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.ServiceProcess.ServiceController.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.Messages.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.ServiceProcess.ServiceController.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Core.pdb
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManage.D88BF554.Up2Date
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\refint\AdManagerPro.Service.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.pdb
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.genruntimeconfig.cache
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\ref\AdManagerPro.Service.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\MimeKit.Core.dll
+D:\Program Files (x86)\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Formats.Asn1.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.exe
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.deps.json
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.runtimeconfig.json
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.runtimeconfig.dev.json
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Service.pdb
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ClosedXML.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ClosedXML.Parser.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\CsvHelper.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DnsClient.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DocumentFormat.OpenXml.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\DocumentFormat.OpenXml.Framework.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\ExcelNumberFormat.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\MailKit.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Data.Sqlite.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Binder.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.CommandLine.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Json.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.UserSecrets.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Diagnostics.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Diagnostics.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Hosting.WindowsServices.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Configuration.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Console.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Debug.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.EventLog.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.EventSource.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\MimeKit.Core.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.Extensions.DependencyInjection.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Quartz.Extensions.Hosting.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\RBush.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Serilog.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\Serilog.Sinks.File.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SixLabors.Fonts.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.batteries_v2.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.core.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Diagnostics.EventLog.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.DirectoryServices.Protocols.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Formats.Asn1.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.IO.Packaging.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.Security.Cryptography.ProtectedData.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\System.ServiceProcess.ServiceController.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.Messages.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.ServiceProcess.ServiceController.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Core.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\bin\Debug\net8.0-windows\AdManagerPro.Core.pdb
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.csproj.AssemblyReference.cache
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.GeneratedMSBuildEditorConfig.editorconfig
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.AssemblyInfoInputs.cache
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.AssemblyInfo.cs
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.csproj.CoreCompileInputs.cache
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.sourcelink.json
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManage.D88BF554.Up2Date
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\refint\AdManagerPro.Service.dll
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.pdb
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\AdManagerPro.Service.genruntimeconfig.cache
+F:\AdManagerPro-deepseek\AdManagerPro\src\AdManagerPro.Service\obj\Debug\net8.0-windows\ref\AdManagerPro.Service.dll

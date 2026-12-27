@@ -26,7 +26,10 @@ public static class SiteResolver
                 if (e.Attributes["dNSHostName"]?.GetValues(typeof(string)) is { Length: > 0 } v)
                     set.Add(((string)v[0]).ToLowerInvariant());
         }
-        catch { }
+        catch (Exception ex)
+        {
+            Serilog.Log.Warning(ex, "解析站点域控制器失败");
+        }
         return set;
     }
 

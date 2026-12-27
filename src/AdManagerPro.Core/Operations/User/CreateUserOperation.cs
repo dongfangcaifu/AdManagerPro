@@ -7,10 +7,6 @@ using System.Threading.Tasks;
 
 namespace AdManagerPro.Core.Operations.User;
 
-/// <summary>
-/// 在指定 OU 下新建 AD 用户。必须走 LDAPS（设置 unicodePwd 的硬性要求）。
-/// 参数通过 OperationRequest.Parameters 传入，键名见方法内 TryGetValue。
-/// </summary>
 public class CreateUserOperation : IAdOperation
 {
     public string Name => "CreateUser";
@@ -106,8 +102,11 @@ public class CreateUserOperation : IAdOperation
 
             conn.SendRequest(new ModifyRequest(targetDn, mods.ToArray()));
 
-            // ActualDc 由 OperationOrchestrator 用 session.CurrentDc 覆盖，这里不传
             return Task.FromResult(OperationResult.Ok($"成功创建用户: {sam}"));
+        }
+        catch (DirectoryOperationException doe) when (doe.Response?.ResultCode == ResultCode.EntryAlreadyExists)
+        {
+            return Task.FromResult(OperationResult.Fail($"对象已存在: {targetDn}，请更换显示名或账号"));
         }
         catch (Exception ex)
         {

@@ -66,7 +66,13 @@ public sealed class DomainSessionManager : IDisposable
         var dcs = p.PreferredDcs == null
             ? ""
             : string.Join(",", p.PreferredDcs.OrderBy(s => s, StringComparer.OrdinalIgnoreCase));
-        return $"{p.Username}|{p.DomainDns}|{p.Port}|{p.UseLdaps}|{p.EncryptedPassword}|{dcs}";
+        return $"{p.Username}|{p.DomainDns}|{p.Port}|{p.UseLdaps}|{p.EncryptedPassword}|{dcs}|{p.AllowUntrustedCert}";
+    }
+
+    public DomainProfile? TryGetProfile(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        return _sessions.TryGetValue(id, out var entry) ? entry.Session.Profile : null;
     }
 
     public void Dispose()

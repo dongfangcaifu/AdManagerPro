@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.DirectoryServices.Protocols;
 using System.Net;
@@ -77,11 +77,11 @@ public sealed class LdapConnectionFactory
         conn.SessionOptions.SecureSocketLayer = p.UseLdaps;
         conn.SessionOptions.ProtocolVersion = 3;
         conn.SessionOptions.ReferralChasing = ReferralChasingOptions.None;
-        conn.Timeout = TimeSpan.FromSeconds(5); // 缩短超时，快速跳过坏掉的 DC
+        conn.Timeout = TimeSpan.FromSeconds(15); // 缩短超时，快速跳过坏掉的 DC
         
-        if (p.UseLdaps)
+        if (p.UseLdaps && p.AllowUntrustedCert)
         {
-            // 忽略证书链验证错误
+            // 仅在用户显式允许时跳过证书验证
             conn.SessionOptions.VerifyServerCertificate = (_, _) => true;
         }
         

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.DirectoryServices.Protocols;
 using System.Linq;
@@ -17,11 +17,13 @@ public enum MatchKind { Exact, Fuzzy, Ambiguous, NotFound }
 public sealed class EmployeeIdMatcher
 {
     private readonly DomainSessionManager _sessions;
+    private readonly OperationOrchestrator _orchestrator;
     private readonly string _attributeName;
 
-    public EmployeeIdMatcher(DomainSessionManager sessions, string attributeName = "employeeID")
+    public EmployeeIdMatcher(DomainSessionManager sessions, OperationOrchestrator orchestrator, string attributeName = "employeeID")
     {
         _sessions = sessions;
+        _orchestrator = orchestrator;
         _attributeName = attributeName;
     }
 
@@ -49,25 +51,34 @@ public sealed class EmployeeIdMatcher
 
     public async Task<OperationResult> WriteBackAsync(DomainProfile profile, IEnumerable<MatchRow> toWrite, CancellationToken ct)
     {
-        var session = _sessions.GetOrCreate(profile);
-        var success = 0; var failed = new List<string>();
+        var success = 0;
+        var failed = new List<string>();
 
         foreach (var row in toWrite.Where(r => r.MatchedDn != null))
         {
             try
             {
-                await session.ExecuteAsync(conn =>
-                {
-                    var mod = new DirectoryAttributeModification { Name = _attributeName, Operation = DirectoryAttributeOperation.Replace };
-                    mod.Add(row.EmployeeId);
-                    conn.SendRequest(new ModifyRequest(row.MatchedDn, mod));
-                    return true;
-                }, ct);
-                success++;
+                var req = new OperationRequest(
+                    profile.Id,
+                    "UpdateUserAttributes",
+                    row.MatchedDn!,
+                    new() { ["Attr.employeeID"] = row.EmployeeId });
+
+                var res = await _orchestrator.ExecuteAsync(profile, req, ct);
+                if (res.Success && !res.Simulated) success++;
+                else if (!res.Simulated) failed.Add($"{row.Name}: {res.Message}");
             }
-            catch (Exception ex) { failed.Add($"{row.Name}: {ex.Message}"); }
+            catch (Exception ex)
+            {
+                failed.Add($"{row.Name}: {ex.Message}");
+            }
         }
-        return new OperationResult(failed.Count == 0, false, $"成功 {success} 条，失败 {failed.Count} 条", null);
+
+        return new OperationResult(
+            failed.Count == 0,
+            false,
+            $"成功 {success} 条，失败 {failed.Count} 条",
+            null);
     }
 
     private static async Task<(string? Dn, MatchKind Kind, string? Note)> FindUserAsync(DomainSession session, string name, CancellationToken ct)

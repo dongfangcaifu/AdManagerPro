@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ogAnRsepdg0=",
+  "dgSpecHash": "RRle4H7MARw=",
   "success": true,
-  "projectFilePath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
+  "projectFilePath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\closedxml\\0.104.2\\closedxml.0.104.2.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\closedxml.parser\\1.2.0\\closedxml.parser.1.2.0.nupkg.sha512",
@@ -65,6 +65,7 @@
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\system.security.cryptography.protecteddata\\8.0.0\\system.security.cryptography.protecteddata.8.0.0.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\system.security.principal.windows\\5.0.0\\system.security.principal.windows.5.0.0.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\system.serviceprocess.servicecontroller\\8.0.1\\system.serviceprocess.servicecontroller.8.0.1.nupkg.sha512",
+    "C:\\Users\\cuimengqiu\\.nuget\\packages\\system.text.encoding.codepages\\8.0.0\\system.text.encoding.codepages.8.0.0.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
     "C:\\Users\\cuimengqiu\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",

@@ -30,6 +30,7 @@ public sealed partial class MainViewModel
     public ICommand SearchUsersCommand { get; private set; } = null!;
     public ICommand ExportUsersCommand { get; private set; } = null!;
     public ICommand DisableUserCommand { get; private set; } = null!;
+    public ICommand EnableUserCommand { get; private set; } = null!;
     public ICommand UnlockUserCommand { get; private set; } = null!;
     public ICommand ResetPasswordCommand { get; private set; } = null!;
     public ICommand ImportExcelCommand { get; private set; } = null!;
@@ -94,18 +95,12 @@ public sealed partial class MainViewModel
         set { _selectedDeletedObject = value; OnPropertyChanged(); } 
     }
 
-    private string _restoreTargetOu = "OU=Restored,DC=iauto,DC=com";
-    public string RestoreTargetOu 
-    { 
-        get => _restoreTargetOu; 
-        set { _restoreTargetOu = value; OnPropertyChanged(); } 
-    }
-
     private void InitUserCommands()
     {
         SearchUsersCommand = new RelayCommand(async _ => await SearchUsersAsync());
         ExportUsersCommand = new RelayCommand(_ => ExportUsers());
         DisableUserCommand = new RelayCommand(async _ => await DisableUserAsync());
+        EnableUserCommand = new RelayCommand(async _ => await EnableUserAsync());
         UnlockUserCommand = new RelayCommand(async _ => await UnlockUserAsync());
         ResetPasswordCommand = new RelayCommand(async _ => await ResetPasswordAsync());
         ImportExcelCommand = new RelayCommand(async _ => await ImportExcelAsync());
@@ -122,28 +117,30 @@ public sealed partial class MainViewModel
         RestoreObjectCommand = new RelayCommand(async _ => await RestoreObjectAsync());
     }
 
-    // 核心机制：遇到 LDAP 连接断开时，自动重连并重试一次
     // 只写 UI 日志，不写 SQLite（SQLite 由 OperationOrchestrator 统一记录）
     private void AddUiLog(string action, string target, string result)
     {
         AuditLogs.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {action} | 目标: {target} | 结果: {result}");
         if (AuditLogs.Count > 100) AuditLogs.RemoveAt(100);
     }
-    private async Task ExecuteWithRetryAsync(Func<LdapConnection, Task<bool>> action)
+
+    // 只读查询统一入口（用户列表 / 锁定用户）。
+    // 重试只发生在 DomainSession 的“建连阶段”；查询请求一旦发出，遇到 LDAP 异常只丢弃连接并抛出，
+    // 绝不在这里重放 —— 否则调用方误把写操作放进来就会被执行两次。
+    // 所有写操作一律走 OperationOrchestrator。
+    private async Task ExecuteReadAsync(Func<LdapConnection, Task<bool>> action)
     {
         if (_currentSession == null) return;
+
         try
         {
             await _currentSession.ExecuteTaskAsync(action, default);
         }
-        catch (Exception ex) when (ex.Message.Contains("000004DC") || ex.Message.Contains("successful bind"))
+        catch (LdapException ex)
         {
-            StatusText = "LDAP 连接已断开，正在自动重连...";
-            await ConnectAsync();
-            if (_currentSession != null)
-            {
-                await _currentSession.ExecuteTaskAsync(action, default);
-            }
+            Serilog.Log.Warning(ex, "只读查询遇到 LDAP 异常，已丢弃连接（不重放） profileId={ProfileId}", _currentSession.Profile.Id);
+            StatusText = "LDAP 连接异常，请重试。";
+            throw;
         }
     }
 
@@ -155,27 +152,33 @@ public sealed partial class MainViewModel
 
         try
         {
-            await ExecuteWithRetryAsync(async conn =>
+            await ExecuteReadAsync(async conn =>
             {
                 var req = new SearchRequest(_currentSession.Profile.EffectiveBaseDn, $"(&(objectClass=user)(sAMAccountName={LdapFilter.Escape(SearchUserKeyword)}*))", SearchScope.Subtree, "distinguishedName", "sAMAccountName", "displayName", "description", "employeeID", "mail", "pwdLastSet", "userAccountControl", "lastLogonTimestamp");
                 req.Controls.Add(new PageResultRequestControl(1000));
-                var resp = (SearchResponse)conn.SendRequest(req);
-                
-                foreach (SearchResultEntry entry in resp.Entries)
+
+                while (true)
                 {
-                    var uac = entry.Attributes["userAccountControl"]?[0]?.ToString();
-                    Users.Add(new UiUserRecord
+                    var resp = (SearchResponse)conn.SendRequest(req);
+                    foreach (SearchResultEntry entry in resp.Entries)
                     {
-                        Dn = entry.DistinguishedName,
-                        SamAccountName = entry.Attributes["sAMAccountName"]?[0]?.ToString() ?? "",
-                        DisplayName = entry.Attributes["displayName"]?[0]?.ToString() ?? "",
-                        Description = entry.Attributes["description"]?[0]?.ToString() ?? "",
-                        EmployeeID = entry.Attributes["employeeID"]?[0]?.ToString() ?? "",
-                        Email = entry.Attributes["mail"]?[0]?.ToString() ?? "",
-                        PwdLastSet = ParseFileTime(entry.Attributes["pwdLastSet"]?[0]?.ToString()),
-                        Status = (uac != null && (int.Parse(uac) & 0x2) == 0) ? "正常" : "已禁用",
-                        LastLogon = ParseFileTime(entry.Attributes["lastLogonTimestamp"]?[0]?.ToString())
-                    });
+                        var uac = entry.Attributes["userAccountControl"]?[0]?.ToString();
+                        Users.Add(new UiUserRecord
+                        {
+                            Dn = entry.DistinguishedName,
+                            SamAccountName = entry.Attributes["sAMAccountName"]?[0]?.ToString() ?? "",
+                            DisplayName = entry.Attributes["displayName"]?[0]?.ToString() ?? "",
+                            Description = entry.Attributes["description"]?[0]?.ToString() ?? "",
+                            EmployeeID = entry.Attributes["employeeID"]?[0]?.ToString() ?? "",
+                            Email = entry.Attributes["mail"]?[0]?.ToString() ?? "",
+                            PwdLastSet = ParseFileTime(entry.Attributes["pwdLastSet"]?[0]?.ToString()),
+                            Status = (uac != null && (int.Parse(uac) & 0x2) == 0) ? "正常" : "已禁用",
+                            LastLogon = ParseFileTime(entry.Attributes["lastLogonTimestamp"]?[0]?.ToString())
+                        });
+                    }
+                    var page = (PageResultResponseControl?)resp.Controls.Cast<DirectoryControl>().FirstOrDefault(c => c is PageResultResponseControl);
+                    if (page == null || page.Cookie.Length == 0) break;
+                    req.Controls.OfType<PageResultRequestControl>().First().Cookie = page.Cookie;
                 }
                 return true;
             });
@@ -194,25 +197,32 @@ public sealed partial class MainViewModel
         StatusText = "正在查询被锁定用户...";
         try
         {
-            await ExecuteWithRetryAsync(async conn =>
+            await ExecuteReadAsync(async conn =>
             {
                 var req = new SearchRequest(_currentSession.Profile.EffectiveBaseDn, "(&(objectClass=user)(lockoutTime>=1))", SearchScope.Subtree, "distinguishedName", "sAMAccountName", "displayName", "description", "employeeID", "mail", "pwdLastSet", "userAccountControl", "lastLogonTimestamp");
                 req.Controls.Add(new PageResultRequestControl(1000));
-                var resp = (SearchResponse)conn.SendRequest(req);
-                foreach (SearchResultEntry entry in resp.Entries)
+
+                while (true)
                 {
-                    Users.Add(new UiUserRecord
+                    var resp = (SearchResponse)conn.SendRequest(req);
+                    foreach (SearchResultEntry entry in resp.Entries)
                     {
-                        Dn = entry.DistinguishedName,
-                        SamAccountName = entry.Attributes["sAMAccountName"]?[0]?.ToString() ?? "",
-                        DisplayName = entry.Attributes["displayName"]?[0]?.ToString() ?? "",
-                        Description = entry.Attributes["description"]?[0]?.ToString() ?? "",
-                        EmployeeID = entry.Attributes["employeeID"]?[0]?.ToString() ?? "",
-                        Email = entry.Attributes["mail"]?[0]?.ToString() ?? "",
-                        PwdLastSet = ParseFileTime(entry.Attributes["pwdLastSet"]?[0]?.ToString()),
-                        Status = "已锁定",
-                        LastLogon = ParseFileTime(entry.Attributes["lastLogonTimestamp"]?[0]?.ToString())
-                    });
+                        Users.Add(new UiUserRecord
+                        {
+                            Dn = entry.DistinguishedName,
+                            SamAccountName = entry.Attributes["sAMAccountName"]?[0]?.ToString() ?? "",
+                            DisplayName = entry.Attributes["displayName"]?[0]?.ToString() ?? "",
+                            Description = entry.Attributes["description"]?[0]?.ToString() ?? "",
+                            EmployeeID = entry.Attributes["employeeID"]?[0]?.ToString() ?? "",
+                            Email = entry.Attributes["mail"]?[0]?.ToString() ?? "",
+                            PwdLastSet = ParseFileTime(entry.Attributes["pwdLastSet"]?[0]?.ToString()),
+                            Status = "已锁定",
+                            LastLogon = ParseFileTime(entry.Attributes["lastLogonTimestamp"]?[0]?.ToString())
+                        });
+                    }
+                    var page = (PageResultResponseControl?)resp.Controls.Cast<DirectoryControl>().FirstOrDefault(c => c is PageResultResponseControl);
+                    if (page == null || page.Cookie.Length == 0) break;
+                    req.Controls.OfType<PageResultRequestControl>().First().Cookie = page.Cookie;
                 }
                 return true;
             });
@@ -256,19 +266,20 @@ public sealed partial class MainViewModel
         {
             using var wb = new XLWorkbook(dialog.FileName);
             var ws = wb.Worksheet(1);
-            int success = 0, fail = 0;
+            var rows = ws.RowsUsed().Skip(1).ToList();
+            BeginBatch(rows.Count);
             _orchestrator.Simulate = Simulate;
             var rnd = new Random();
 
-            foreach (var row in ws.RowsUsed().Skip(1))
+            foreach (var row in rows)
             {
+                if (ShouldCancelBatch()) break;
                 var displayName = row.Cell(1).GetString().Trim();
                 var sam = row.Cell(2).GetString().Trim();
                 if (string.IsNullOrEmpty(sam)) continue;
 
                 var newPwd = $"Aa1!{rnd.Next(1000, 9999)}";
                 var targetDn = $"CN={displayName},{_currentSession.Profile.EffectiveBaseDn}";
-
                 try
                 {
                     var res = await _orchestrator.ExecuteAsync(
@@ -285,22 +296,20 @@ public sealed partial class MainViewModel
                                 ["DomainDns"] = _currentSession.Profile.DomainDns ?? ""
                             }),
                         default);
-
-                    if (res.Success && !res.Simulated) success++;
-                    else if (!res.Simulated)
-                    {
-                        fail++;
-                        AddUiLog("导入用户", sam, $"失败: {res.Message}");
-                    }
+                    bool ok = res.Success && !res.Simulated;
+                    if (!ok && !res.Simulated) AddUiLog("导入用户", sam, $"失败: {res.Message}");
+                    RecordBatchItem(ok, sam, res.Message, sam);
                 }
                 catch (Exception ex)
                 {
-                    fail++;
                     AddUiLog("导入用户", sam, $"失败: {ex.Message}");
+                    RecordBatchItem(false, sam, ex.Message, sam);
                 }
             }
 
-            MessageBox.Show($"成功导入 {success} 个用户，失败 {fail} 个。系统已为其生成随机密码并要求首次登录修改。");
+            var result = _lastBatchResult!;
+            EndBatch();
+            MessageBox.Show($"导入完成：{result.ToSummary()}。系统已为成功用户生成随机密码并要求首次登录修改。");
             _ = SearchUsersAsync();
         }
         catch (Exception ex)
@@ -331,6 +340,31 @@ public sealed partial class MainViewModel
         StatusText = res.Message;
     }
 
+    private async Task EnableUserAsync()
+    {
+        if (SelectedUser == null || _currentSession == null) return;
+        _orchestrator.Simulate = Simulate;
+        var res = await _orchestrator.ExecuteAsync(
+            _currentSession.Profile,
+            new OperationRequest(_currentSession.Profile.Id, "EnableUser", SelectedUser.Dn, new()),
+            default);
+
+        if (res.Success && !res.Simulated)
+        {
+            SelectedUser.Status = "正常";
+            AddUiLog("启用用户", SelectedUser.SamAccountName, "成功");
+        }
+        else if (res.Simulated)
+        {
+            AddUiLog("启用用户", SelectedUser.SamAccountName, $"演练模式拦截: {res.Message}");
+            MessageBox.Show($"演练模式：{res.Message}", "演练拦截");
+        }
+        else
+        {
+            AddUiLog("启用用户", SelectedUser.SamAccountName, $"失败: {res.Message}");
+        }
+        StatusText = res.Message;
+    }
     private async Task UnlockUserAsync()
     {
         if (SelectedUser == null || _currentSession == null) return;
@@ -400,24 +434,29 @@ public sealed partial class MainViewModel
             return;
         }
 
+        var list = SelectedUsersList.ToList();
+        BeginBatch(list.Count);
         _orchestrator.Simulate = Simulate;
-        int success = 0, fail = 0;
         StatusText = "正在批量移动用户...";
 
-        foreach (var user in SelectedUsersList.ToList())
+        foreach (var user in list)
         {
+            if (ShouldCancelBatch()) break;
             var req = new OperationRequest(
                 _currentSession.Profile.Id,
                 "MoveUser",
                 user.Dn,
                 new() { ["TargetOu"] = TargetOu });
             var res = await _orchestrator.ExecuteAsync(_currentSession.Profile, req, default);
-            if (res.Success && !res.Simulated) success++;
-            else if (!res.Simulated) { fail++; AddUiLog("移动用户", user.SamAccountName, $"失败: {res.Message}"); }
+            bool ok = res.Success && !res.Simulated;
+            if (!ok && !res.Simulated) AddUiLog("移动用户", user.SamAccountName, $"失败: {res.Message}");
+            RecordBatchItem(ok, user.SamAccountName, res.Message, user.SamAccountName);
         }
 
-        StatusText = $"移动完成：成功 {success} 个，失败 {fail} 个";
-        AddUiLog("批量移动用户", TargetOu, $"成功 {success} 个，失败 {fail} 个");
+        var result = _lastBatchResult!;
+        EndBatch();
+        StatusText = $"移动完成：{result.ToSummary()}";
+        AddUiLog("批量移动用户", TargetOu, result.ToSummary());
         MessageBox.Show(StatusText, "操作完成");
         _ = SearchUsersAsync();
     }
@@ -518,7 +557,7 @@ public sealed partial class MainViewModel
         if (_currentSession == null) return;
         var dialog = new OpenFileDialog { Filter = "Excel|*.xlsx" };
         if (dialog.ShowDialog() != true) return;
-        var matcher = new EmployeeIdMatcher(_sessions);
+        var matcher = new EmployeeIdMatcher(_sessions, _orchestrator);
         Task.Run(async () =>
         {
             var rows = await matcher.MatchAsync(_currentSession.Profile, dialog.FileName, default);
@@ -678,12 +717,14 @@ public sealed partial class MainViewModel
             return;
         }
 
+        var list = SelectedUsersList.ToList();
         var workstations = (LimitWorkstations ?? "").Trim();
+        BeginBatch(list.Count);
         _orchestrator.Simulate = Simulate;
-        int success = 0, fail = 0;
 
-        foreach (var user in SelectedUsersList.ToList())
+        foreach (var user in list)
         {
+            if (ShouldCancelBatch()) break;
             var res = await _orchestrator.ExecuteAsync(
                 _currentSession.Profile,
                 new OperationRequest(
@@ -692,12 +733,15 @@ public sealed partial class MainViewModel
                     user.Dn,
                     new() { ["Workstations"] = workstations }),
                 default);
-            if (res.Success && !res.Simulated) success++;
-            else if (!res.Simulated) { fail++; AddUiLog("限制登录主机", user.SamAccountName, $"失败: {res.Message}"); }
+            bool ok = res.Success && !res.Simulated;
+            if (!ok && !res.Simulated) AddUiLog("限制登录主机", user.SamAccountName, $"失败: {res.Message}");
+            RecordBatchItem(ok, user.SamAccountName, res.Message, user.SamAccountName);
         }
 
-        StatusText = $"已应用登录限制：成功 {success} 个，失败 {fail} 个";
-        AddUiLog("限制登录主机", "批量", $"成功 {success} 个，失败 {fail} 个");
+        var result = _lastBatchResult!;
+        EndBatch();
+        StatusText = $"登录限制完成：{result.ToSummary()}";
+        AddUiLog("限制登录主机", "批量", result.ToSummary());
         MessageBox.Show(StatusText);
     }
 
@@ -713,17 +757,24 @@ public sealed partial class MainViewModel
                 var req = new SearchRequest($"CN=Deleted Objects,{baseDn}", "(isDeleted=TRUE)", SearchScope.Subtree, "distinguishedName", "name", "objectClass", "whenChanged");
                 req.Controls.Add(new PageResultRequestControl(1000));
                 req.Controls.Add(new ShowDeletedControl());
-                var resp = (SearchResponse)conn.SendRequest(req);
-                foreach (SearchResultEntry entry in resp.Entries)
+
+                while (true)
                 {
-                    var classes = entry.Attributes["objectClass"].GetValues(typeof(string)).Cast<string>();
-                    DeletedObjects.Add(new DeletedObjectRecord
+                    var resp = (SearchResponse)conn.SendRequest(req);
+                    foreach (SearchResultEntry entry in resp.Entries)
                     {
-                        Name = entry.Attributes["name"]?[0]?.ToString() ?? "",
-                        Type = classes.Contains("user") ? "用户" : "计算机",
-                        Dn = entry.DistinguishedName,
-                        WhenChanged = entry.Attributes["whenChanged"]?[0]?.ToString() ?? ""
-                    });
+                        var classes = entry.Attributes["objectClass"].GetValues(typeof(string)).Cast<string>();
+                        DeletedObjects.Add(new DeletedObjectRecord
+                        {
+                            Name = entry.Attributes["name"]?[0]?.ToString() ?? "",
+                            Type = classes.Contains("user") ? "用户" : "计算机",
+                            Dn = entry.DistinguishedName,
+                            WhenChanged = entry.Attributes["whenChanged"]?[0]?.ToString() ?? ""
+                        });
+                    }
+                    var page = (PageResultResponseControl?)resp.Controls.Cast<DirectoryControl>().FirstOrDefault(c => c is PageResultResponseControl);
+                    if (page == null || page.Cookie.Length == 0) break;
+                    req.Controls.OfType<PageResultRequestControl>().First().Cookie = page.Cookie;
                 }
                 return true;
             }, default);
@@ -781,12 +832,6 @@ public sealed partial class MainViewModel
     public async Task BatchUpdateAttributesAsync(string excelPath)
     {
         if (_currentSession == null) return;
-        if (Simulate)
-        {
-            AddLog("批量属性编辑", "Excel导入", "演练模式拦截");
-            MessageBox.Show("演练模式：批量更新已拦截。");
-            return;
-        }
 
         try
         {
@@ -801,12 +846,14 @@ public sealed partial class MainViewModel
                 return;
             }
 
-            int success = 0, fail = 0;
-            StatusText = "正在批量更新用户属性...";
+            var rows = ws.RowsUsed().Skip(1).ToList();
+            BeginBatch(rows.Count);
             _orchestrator.Simulate = Simulate;
+            StatusText = "正在批量更新用户属性...";
 
-            foreach (var row in ws.RowsUsed().Skip(1))
+            foreach (var row in rows)
             {
+                if (ShouldCancelBatch()) break;
                 var sam = row.Cell(samIdx).GetString().Trim();
                 if (string.IsNullOrEmpty(sam)) continue;
 
@@ -823,39 +870,39 @@ public sealed partial class MainViewModel
 
                     if (string.IsNullOrEmpty(dn))
                     {
-                        fail++;
                         AddUiLog("批量属性编辑", sam, "失败: 未找到对象");
+                        RecordBatchItem(false, sam, "未找到对象", sam);
                         continue;
                     }
 
                     var parameters = new Dictionary<string, string>();
-                    void AddAttr(string col, string ldapAttr)
+                    foreach (var header in headers)
                     {
-                        int idx = headers.IndexOf(col) + 1;
-                        if (idx > 0)
-                            parameters[$"Attr.{ldapAttr}"] = row.Cell(idx).GetString().Trim();
+                        if (string.IsNullOrWhiteSpace(header)) continue;
+                        if (string.Equals(header, "sAMAccountName", StringComparison.OrdinalIgnoreCase)) continue;
+                        var idx = headers.IndexOf(header) + 1;
+                        if (idx <= 0) continue;
+                        parameters[$"Attr.{header}"] = row.Cell(idx).GetString().Trim();
                     }
-                    AddAttr("department", "department");
-                    AddAttr("title", "title");
-                    AddAttr("telephoneNumber", "telephoneNumber");
-                    AddAttr("mail", "mail");
 
                     var res = await _orchestrator.ExecuteAsync(
                         _currentSession.Profile,
                         new OperationRequest(_currentSession.Profile.Id, "UpdateUserAttributes", dn, parameters),
                         default);
-                    if (res.Success && !res.Simulated) success++;
-                    else fail++;
+                    bool ok = res.Success && !res.Simulated;
+                    RecordBatchItem(ok, sam, res.Message, sam);
                 }
                 catch (Exception ex)
                 {
-                    fail++;
                     AddUiLog("批量属性编辑", sam, $"失败: {ex.Message}");
+                    RecordBatchItem(false, sam, ex.Message, sam);
                 }
             }
 
-            StatusText = $"批量更新完成：成功 {success}，失败 {fail}";
-            AddUiLog("批量属性编辑", "Excel导入", $"成功 {success} 个，失败 {fail} 个");
+            var result = _lastBatchResult!;
+            EndBatch();
+            StatusText = $"批量更新完成：{result.ToSummary()}";
+            AddUiLog("批量属性编辑", "Excel导入", result.ToSummary());
             MessageBox.Show(StatusText, "执行完毕", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)

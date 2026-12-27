@@ -91,7 +91,10 @@ public class ThreatDetectionService
                         });
                     }
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    Serilog.Log.Warning(ex, "检查特权组成员失败");
+                }
             }
             return true;
         }, ct);

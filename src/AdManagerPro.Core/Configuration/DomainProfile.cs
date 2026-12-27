@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using AdManagerPro.Core.Utils;
 
@@ -15,6 +15,9 @@ public sealed class DomainProfile
     public string BaseDn { get; set; } = "";
     public AuthMode AuthMode { get; set; } = AuthMode.Ntlm;
     public bool UseLdaps { get; set; } = true;
+    public bool AllowUntrustedCert { get; set; } = false;
+    public string MemberPrefix { get; set; } = "";
+    public string MemberSuffix { get; set; } = "";
     public int Port => UseLdaps ? 636 : 389;
     public string? SiteName { get; set; }
     public List<string> PreferredDcs { get; set; } = new();

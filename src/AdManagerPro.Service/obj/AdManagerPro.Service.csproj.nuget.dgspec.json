@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj": {}
+    "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj": {}
   },
   "projects": {
-    "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
+    "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
+        "projectUniqueName": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
         "projectName": "AdManagerPro.Core",
-        "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
+        "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj",
         "packagesPath": "C:\\Users\\cuimengqiu\\.nuget\\packages\\",
-        "outputPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\obj\\",
+        "outputPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -88,6 +88,10 @@
             "System.Security.Cryptography.ProtectedData": {
               "target": "Package",
               "version": "[8.0.0, )"
+            },
+            "System.Text.Encoding.CodePages": {
+              "target": "Package",
+              "version": "[8.0.0, )"
             }
           },
           "imports": [
@@ -120,18 +124,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj": {
+    "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
+        "projectUniqueName": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
         "projectName": "AdManagerPro.Service",
-        "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
+        "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\AdManagerPro.Service.csproj",
         "packagesPath": "C:\\Users\\cuimengqiu\\.nuget\\packages\\",
-        "outputPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\obj\\",
+        "outputPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Service\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -154,8 +158,8 @@
             "framework": "net8.0-windows7.0",
             "targetAlias": "net8.0-windows",
             "projectReferences": {
-              "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
-                "projectPath": "D:\\Program Files (x86)\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj"
+              "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj": {
+                "projectPath": "F:\\AdManagerPro-deepseek\\AdManagerPro\\src\\AdManagerPro.Core\\AdManagerPro.Core.csproj"
               }
             }
           }
@@ -224,7 +228,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

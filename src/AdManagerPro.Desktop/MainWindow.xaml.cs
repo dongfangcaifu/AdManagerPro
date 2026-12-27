@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -28,7 +29,16 @@ public partial class MainWindow : Window
             _vm.DomainDns = profile.DomainDns;
             _vm.Username = profile.Username;
             _vm.UseLdaps = profile.UseLdaps;
-            try { var pwd = ProfileStore.Unprotect(profile.EncryptedPassword); PwdBox.Password = pwd; _vm.Password = pwd; } catch { }
+            try
+            {
+                var pwd = ProfileStore.Unprotect(profile.EncryptedPassword);
+                PwdBox.Password = pwd;
+                _vm.Password = pwd;
+            }
+            catch (Exception ex)
+            {
+                Serilog.Log.Warning(ex, "解密已保存的密码失败 profileId={ProfileId}", profile.Id);
+            }
         }
     }
     private void OnUserSelectionChanged(object sender, SelectionChangedEventArgs e) { if (sender is DataGrid grid) _vm.SelectedUsersList = grid.SelectedItems.Cast<UiUserRecord>().ToList(); }
